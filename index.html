@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hiverly Store · safe and trusted</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f6;--pk:#ff8fbf;--pk2:#ffc2dc;--ink:#8a2e5c;--pr:#d6458a;--r:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:600 16px/1.5 Nunito,sans-serif;color:var(--ink);background:var(--bg) radial-gradient(#ffd3e5 1.5px,transparent 1.5px) 0 0/14px 14px}
+h1,h2,h3,.logo,.btn,nav a{font-family:Fredoka,sans-serif}
+h1,h2,h3{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:3px solid var(--pk2)}
+nav a{padding:6px 14px;border-radius:99px;white-space:nowrap}
+nav .logo{color:var(--pr);font-weight:700}
+section{padding:34px 16px;max-width:760px;margin:auto}
+h2{font-size:26px;margin-bottom:6px}
+.hero{text-align:center}
+.hero img{width:100%;border-radius:var(--r);border:4px solid #fff;box-shadow:0 0 0 3px var(--pk2);margin-bottom:18px}
+.hero h1{font-size:clamp(36px,11vw,60px);line-height:1.1;color:var(--pk);-webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:3px 4px 0 var(--pk2)}
+.hero p{max-width:420px;margin:12px auto 18px}
+.btn{display:inline-block;margin:4px;padding:10px 20px;border-radius:99px;background:var(--pr);color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px var(--pr);font-size:15px;font-weight:700;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.chips button{border:2px solid var(--pk2);background:#fff;color:var(--ink);padding:6px 14px;border-radius:99px;font:700 14px Nunito,sans-serif;white-space:nowrap;cursor:pointer}
+.chips button.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.card{background:#fff;border:3px solid var(--pk2);border-radius:var(--r);padding:14px 16px;margin:12px 0}
+.card h3{font-size:18px;margin-bottom:4px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:2px dashed var(--pk2)}
+.row b{color:var(--pr);text-align:right}
+.row:hover{background:var(--bg)}
+input{width:100%;padding:12px 16px;border:3px solid var(--pk2);border-radius:99px;font:700 16px Nunito,sans-serif;color:var(--ink)}
+.big{font:700 28px Fredoka,sans-serif;color:var(--pr);margin:10px 0}
+.pay{text-align:center}
+.pay img{max-width:260px;width:100%;border-radius:var(--r);border:3px solid var(--pk2)}
+ul{padding-left:20px}
+footer{text-align:center;padding:24px 16px 40px;font-size:14px}
+</style></head><body>
+
+<nav>
+<a class="logo" href="#home">Hiverly Store</a>
+<a href="#pricelist">Pricelist</a><a href="#robux">Robux</a><a href="#testimoni">Testimoni</a><a href="#terms">T&amp;C</a><a href="#bayar">Bayar</a><a href="#kontak">Social</a>
+</nav>
+
+<section id="home" class="hero">
+<img src="banner.jpg" alt="Banner Hiverly Store" onerror="this.remove()">
+<h1>Hiverly Store</h1>
+<p>safe and trusted. Apps premium &amp; top up Robux, respon cepat dan transaksi aman.</p>
+<a class="btn" href="#pricelist">Lihat Pricelist</a>
+<a class="btn" href="#robux">Hitung Robux</a>
+</section>
+
+<section id="pricelist">
+<h2>Pricelist</h2>
+<p>Pilih kategori, aplikasi, lalu ketuk harga untuk order via WhatsApp.</p>
+<div class="chips" id="cats"></div>
+<div class="chips" id="apps"></div>
+<div id="plans"></div>
+</section>
+
+<section id="robux">
+<h2>Hitung Robux</h2>
+<p>Masukkan jumlah Robux yang kamu mau.</p>
+<input id="rb" type="number" inputmode="numeric" min="0" placeholder="contoh: 800" aria-label="Jumlah Robux">
+<div class="big" id="rbout">Rp0</div>
+<a class="btn" id="rbwa" href="#robux">Order Robux</a>
+</section>
+
+<section id="testimoni">
+<h2>Testimoni</h2>
+<p>Bukti transaksi dan review dari customer.</p>
+<a class="btn" href="https://t.me/GANTI_USERNAME" target="_blank" rel="noopener">Lihat Testimoni</a>
+</section>
+
+<section id="terms">
+<h2>Syarat &amp; Ketentuan</h2>
+<div class="card"><ul>
+<li>Kirim bukti pembayaran setelah transfer.</li>
+<li>Garansi berlaku selama durasi yang dibeli. Klaim dengan bukti order.</li>
+<li>Jangan mengubah email, password, atau profil akun yang dibeli.</li>
+<li>Akun sharing dipakai sesuai jumlah user (U) yang tertera.</li>
+</ul></div>
+</section>
+
+<section id="bayar" class="pay">
+<h2>Cara Bayar</h2>
+<p>Scan QRIS atau tanya admin untuk metode lain.</p>
+<img src="qris.jpg" alt="QRIS Hiverly Store" onerror="this.remove()">
+<div class="card"><b>E-Wallet</b><br>Gopay · Dana · ShopeePay · OVO</div>
+<div class="card"><b>Transfer Bank</b><br>Tanya admin via WhatsApp</div>
+<p>Jangan lupa kirim bukti transfer ya!</p>
+</section>
+
+<section id="kontak">
+<h2>Social</h2>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
+<a class="btn" href="https://t.me/GANTI_USERNAME" target="_blank" rel="noopener">Telegram</a>
+<a class="btn" href="https://x.com/GANTI_USERNAME" target="_blank" rel="noopener">X (Twitter)</a>
+</section>
+
+<footer>© 2026 Hiverly Store · safe and trusted</footer>
+
+<script>
+// ===== PENGATURAN: ganti sesuai tokomu =====
+const WA="6281234567890";      // nomor WhatsApp (awali 62)
+const ROBUX_RATE=1500;         // harga (Rp) per 100 Robux
+
+// ===== DATA HARGA =====
+// Format: Aplikasi|Paket|durasi:harga,durasi:harga  (harga dalam ribu rupiah)
+// Singkatan durasi: h=hari, b=bulan, t=tahun, j=jam
+const D={
+Streaming:`
+Netflix|1P1U|1h:6,3h:12,7h:18,14h:30,1b:45,2b:85,3b:125
+Netflix|1P2U|1h:5,3h:8,7h:15,14h:25,1b:30,2b:55,3b:85
+Netflix|Sempriv|1b:55
+Netflix|Anti Limit|1b:60
+Netflix|Singlescreen|1b:65
+Netflix|Private|1b(RVISA):180,1b(LEGAL):200
+Amazon Prime|Sharing|1h:4,3h:8,7h:12,1b(4U-5U):15,1b(3U):20,1b(2U):25
+Amazon Prime|Private|1b:35
+YouTube|Famplan|1b:12,2b:20
+YouTube|Indplan|1b:20,3b(Renew):45,3b(No Renew):60
+YouTube|Mixplan|3b:45,4b:55
+Vidio|Sharing 2U All Devices|1h:10,3h:15,7h:20,1b:35
+Vidio|Private All Devices|1h:12,3h:18,7h:25,1b:55
+Vidio|Sharing 2U Mobile|1h:7,3h:12,7h:18,1b:30
+Vidio|Private Mobile|1h:10,3h:15,7h:20,1b:40
+Vidio|Sharing 2U TV Only|1h:5,3h:10,7h:15,1b:25
+Vidio|Private TV Only|1h:8,3h:12,7h:20,1b:35
+Vidio|Platinum Extra Private|1b All Dev:70,1b Mobile:50
+Vidio|Ultimate Sharing|1b All Dev:87,1b Mobile:55
+Vidio|Ultimate Private|1b All Dev:165-175,1b Mobile:95
+Disney+|Premium Plan|1h 6U:5,3h 6U:12,5h 6U:15,7h 6U:20,1h 3U:10,3h 3U:15,5h 3U:20,7h 3U:25,1b 6U:35,1b 5U:40,1b 4U:46,1b 3U:60
+Disney+|Basic Plan|1h 3U:4,3h 3U:9,5h 3U:13,7h 3U:16,1b 3U:35,1b 2U:45
+Disney+|Private|1b Premium:160,1b Basic:90
+HBO|Standar Sharing|1h:5,3h:8,7h:15,1b:25
+HBO|Ultimate/Premium Sharing|1h 8U:7,3h 8U:12,7h 8U:20,1b:35
+HBO|Ultimate/Premium Anlim|1h:8,3h:18,7h:25,1b:45
+HBO|Private|1b Standar:75,1b Ultimate/Premium:125
+Viu|Private Anlim|1h:3,3h:6,7h:10,1b:15,2b:20,3b:25,6b:40,1t:50
+Viu|Private Biasa|1h:2,3h:4,7h:8,1b:10,2b:15,3b:20,6b:30,1t:40
+Youku|Sharing|1h:4,3h:7,7h:10,1b:15,3b:25,1t:45
+Youku|Private|1b:45,3b:85,1t:245
+Loklok|Basic Sharing|1h 3U:5,3h 3U:8,5h 3U:11,7h 3U:15,1b 3U:27,1b 4U:25
+Loklok|Standard Sharing|1h:8,3h:12,7h:17,14h:26,1b:30
+Loklok|Basic Private|1h:7,3h:15,7h:20,11h:25,1b:60
+Loklok|Standard Private|1b:80-85
+WeTV|Sharing|1h 6U:5,3h 6U:7,7h 6U:10,1b 8U:14,1b 5U-6U:15,1b 3U/Anlim:25,3b 5U-6U:30
+WeTV|Private|1b:40
+iQIYI|Sharing Standard|1h 5U:4,3h 5U:8,5h 5U:10,1b:15,3b:30,1t:40,1b Anlim:25
+iQIYI|Sharing Premium|1h:5,3h:10,5h:12,7h:15,1b:25,3b:40,1t:55,1b Anlim:30
+iQIYI|Private|1b Standar:40,1b Premium:45
+Crunchyroll|Sharing|7h:12,14h:16,1b:20,1t:35
+Crunchyroll|Private|7h:18,14h:24
+Bstation|Sharing|1h:5,3h:8,7h:11,1b:15,3b:25,1t:45
+Bstation|Private|1b:40
+RCTI+|Sharing 2U|1h:6,3h:12,7h:15
+RCTI+|Private|1h:8,3h:15,7h:24,1b:35
+Vision+|Sharing PayTV 2U|1h:6,3h:10,7h:15,1b:25
+Vision+|Private PayTV|1h:10,3h:15,7h:20,1b:50
+Vision+|Bein Sport / Premium Xtream|Harga:+5-15k dari FH
+GagaOOLala|Sharing|1h:5,3h:7,7h:12,1b:20,3b:30
+Mango TV|Sharing|1b:15
+Melolo|Sharing|1h:8,7h:15,1b:20,3b:30,6b:35,1t:40
+Melolo|Private|7h:30,1b:55
+DramaWave|Sharing Login App|1h:15,7h:55
+DramaWave|Private Login Web|7h:35,1b:70
+ReelShort|Sharing Login App|1b:20,3b:38,6b:58,1t:84
+DramaBox|Sharing|7h:15,1b:25,3b:60
+ShortMax|Sharing Login App|7h:20,1b:25,3b:45,6b:60,1t:90
+ShortMax|Sharing Login Web|7h:20,1b:35
+ShortMax|Private Login Web|1b:75
+NetShort|Sharing Login Web|7h:25,1b:40
+Viki|Sharing|1b Plus:20,1b Standard:18
+Viki|Private|7h:18,1b Plus:40,1b Standard:30
+Drakor ID|Sharing|1b:15,3b:35,1t:45
+Drakor ID|Private|1b:30,3b:40`,
+Education:`
+ChatGPT Go|Sharing|1h:6,3h:10,7h:15,1b:35,3b:80
+ChatGPT Go|Private|1b:65
+ChatGPT Plus|Sharing 8U|1h:10,3h:15,7h:20,1b:40,3b:85
+ChatGPT Plus|Sharing 5U|1h:15,3h:20,7h:30,1b:55
+ChatGPT Plus|Sharing 3U|1h:18,3h:25,7h:35,1b:65
+ChatGPT Plus|Private|1b:170
+Claude Pro|Sharing 3U|7h:65,1b:170
+Claude Pro|Sharing 5U|7h:60,1b:150
+Claude Pro|Private|7h:140,1b:400
+Grok AI|Private|7h:35,1b:+10-15k dari FH
+Gemini AI|Sharing 5U|1b:25
+Gemini AI|Famplan / Invite|1b:25,2b:40,3b:55,6b:95,1t:120
+Kiro AI|Private|7h:+5-10k dari FH,14h:50,1b:+10-15k dari FH
+Perplexity AI|Sharing 5U|1h:8,3h:15,7h:23,1b:40
+Perplexity AI|Private|1b:+20-25k dari FH
+Blackbox AI|Harga|Semua durasi:+10-15k dari FH
+Microsoft 365|Famplan / Invite|1b:15,2b:25,3b:30,6b:55,1t:60
+Microsoft 365|Head|1b:45
+Goodnotes iOS|Langganan|1t:30,Lifetime garansi 6 bulan:40,Lifetime garansi 12 bulan:45
+Duolingo Super|Famplan / Invite|1h:7,3h:10,7h:15,1b:20,3b:40,6b:70
+Duolingo Super|Individual|14h:18,1b:30,3b:45,6b:60
+Duolingo Super|Head|1b:45
+QuillBot|Sharing 8U|7h:15,1b:25
+QuillBot|Sharing 5U|1h:5,3h:7,7h:15,1b:30
+QuillBot|Private|1b:60
+Grammarly|Sharing 5U|1h:6,3h:10,7h:25
+Grammarly|Sharing 8U|7h:20,1b:25,2b:35,3b:65,1t:75
+Grammarly|Private|1b:55,2b:65,3b:75,6b:100
+Grammarly|Education|2b:35
+Scribd|Sharing|1b:15,2b:20,3b:28
+Scribd|Private|1b:35,Di atas 1b:+10-15k dari FH
+WPS Office|Sharing|1b:20,1t:30
+WPS Office|Private|1b:40
+DeepL Pro|Sharing|1h:7,3h:10,7h:15,14h:25
+DeepL Pro|Sharing 3U|1b:30,2b:50,3b:65
+DeepL Pro|Private|1h:11,3h:15,7h:25,14h:35,1b:40,2b:70,3b:90`,
+Editing:`
+CapCut Pro|Sharing 3U|1h:8,3h:12,7h:17,1b:35
+CapCut Pro|Sharing 2U|1h:9,3h:15,7h:20,1b:45
+CapCut Pro|Private|1h:10,3h:18,7h:25,1b:+20-25k dari FH
+Canva|Member|1h:3,3h:5,7h:7,1b:12,2b:14,3b:17,4b:20,5b:24,6b:27,1t garansi 6 bulan:32,1t full garansi:37
+Canva|Template Designer|Harga:+2k dari template member
+Canva|Education|Lifetime garansi 6 bulan:34,Lifetime garansi 12 bulan:40
+Dazzcam iOS|Lifetime|Garansi 6 bulan:30,Garansi 1 tahun:45
+CamScanner|Sharing|1b:20,6b:35,1t:40
+CamScanner|Private|1b:30
+Alight Motion|Sharing|1b:15,1t:30
+Alight Motion|Private|1b:35,1t:50
+Beauty Plus|iOS|Lifetime garansi 6 bulan:33
+Beauty Plus|Android|Lifetime garansi 6 bulan:33,Lifetime garansi 1 tahun:40
+PicsArt|Sharing|1b:15
+PicsArt|Private|1b:25
+Ibis Paint|Sharing|6b:30,1t:40
+InShot|Sharing|Lifetime garansi 1 tahun:40
+Lightroom|Sharing|1t:40
+Meitu|Sharing|VIP 7h:15,VIP+ 7h:25,VIP / VIP+ 1b:+10-15k dari FH
+Meitu|Private|VIP 7h:25,VIP+ 7h:35,VIP / VIP+ 1b:+10-15k dari FH
+Oldroll|Lifetime|Garansi 6 bulan:35,Garansi 1 tahun:45
+Procreate|Lifetime|Garansi 6 bulan:35,Garansi 1 tahun:40
+Remini|Sharing|1b:20,1t:40
+Remini|Private|7h:14,1b:35
+VSCO|Sharing Plus|6b:25,1t:35
+VSCO|Sharing Pro|1t:45
+Wink|Sharing|7h:20,1b:38
+Wink|Private|7h:25,1b:60`,
+Music:`
+Apple Music|Famplan|1b:23,2b:30,3b:38,4b:43
+Apple Music|Individual|1b:30
+Spotify|Harian|1h:6,3h:10,7h:18
+Spotify|Famplan|1b:25,2b:50,3b:70
+Spotify|Indplan Replace|1b:35,2b:55,3b:75
+Spotify|Indplan No Replace|1b:45,2b:58,3b:160
+Spotify|Student|1b:35,2b:70
+Spotify|Student Legal PPJ|1b:35
+Spotify|Indplan Legal PPJ|1b:45`,
+Other:`
+Kilonotes|Lifetime|Garansi 6 bulan:35
+Wattpad|Sharing|1b:15,1t garansi 6 bulan:35
+Wattpad|Private|1b:40
+GetContact|Premium|1b:15
+HMA VPN|Sharing|1b:20
+HMA VPN|Private|1b:35
+ExpressVPN|Sharing|1b:25
+ExpressVPN|Private|1b:40
+Surfshark VPN|Sharing|1b:20
+Windscribe VPN|Sharing|1b:20
+iLovePDF|Sharing|1b:15,1t:35
+iLovePDF|Private|1b:35
+Zoom|100 Peserta|1j:7,1h:15,7h:45,14h:55,1b:75
+Zoom|300 Peserta|1j:15,1h:35,7h:100,1b:185
+Zoom|500 Peserta|1j:25,1h:65,7h:250,1b:350
+Zoom|1000 Peserta|1j:45,1h:115,7h:335,1b:500`
+};
+
+// ===== KODE TAMPILAN (tidak perlu diubah) =====
+const $=s=>document.querySelector(s);
+const U={h:' hari',b:' bulan',t:' tahun',j:' jam'};
+const dur=s=>s.replace(/\b(\d+)([hbtj])(?![a-zA-Z])/g,(m,n,u)=>n+U[u]);
+const rp=v=>/^[\d-]+$/.test(v)?'Rp'+v.split('-').map(n=>n+'.000').join('–'):v;
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const db={};
+for(const c in D){db[c]={};D[c].trim().split('\n').forEach(l=>{
+  const [a,p,x]=l.split('|');
+  ((db[c][a]??={})[p]=x.split(',').map(i=>{const k=i.indexOf(':');return [dur(i.slice(0,k)),rp(i.slice(k+1))]}));
+})}
+let cat='Streaming',sel;
+function showCats(){$('#cats').innerHTML=Object.keys(db).map(c=>`<button class="${c==cat?'on':''}" data-c="${c}">${c}</button>`).join('')}
+function showApps(){
+  const a=Object.keys(db[cat]);sel=a.includes(sel)?sel:a[0];
+  $('#apps').innerHTML=a.map(x=>`<button class="${x==sel?'on':''}" data-a="${x}">${x}</button>`).join('');
+  showPlans();
+}
+function showPlans(){
+  $('#plans').innerHTML=Object.entries(db[cat][sel]).map(([p,r])=>`<div class="card"><h3>${sel} · ${p}</h3>`+
+    r.map(([d,v])=>`<a class="row" href="${wa(`Halo Hiverly Store, aku mau order ${sel} ${p} ${d} (${v})`)}" target="_blank" rel="noopener"><span>${d}</span><b>${v}</b></a>`).join('')+`</div>`).join('');
+}
+$('#cats').onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;sel=null;showCats();showApps()}};
+$('#apps').onclick=e=>{const a=e.target.dataset.a;if(a){sel=a;showApps()}};
+const rb=$('#rb');
+rb.oninput=()=>{
+  const n=+rb.value,p=n>0?Math.ceil(n/100*ROBUX_RATE):0;
+  $('#rbout').textContent='Rp'+p.toLocaleString('id-ID');
+  $('#rbwa').href=wa(n>0?`Halo Hiverly Store, aku mau order ${n} Robux (Rp${p.toLocaleString('id-ID')})`:'Halo Hiverly Store, aku mau order Robux');
+};
+$('#wa').href=wa('Halo Hiverly Store!');
+rb.oninput();showCats();showApps();
+</script>
+</body></html>
